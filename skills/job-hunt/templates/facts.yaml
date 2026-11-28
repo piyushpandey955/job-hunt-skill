@@ -1,0 +1,31 @@
+# Facts bank. Every resume line, form answer and message must come from a fact here.
+# status: confirmed = you checked it at the source.   unconfirmed = never use it.
+# public: yes = resume, forms, messages.   interview = say it only in a live interview.   no = never.
+
+candidate:
+  name:
+  city:
+  phone:
+  email:
+  work_authorization:      # which countries you can work in today, and where you need sponsorship
+  links: {linkedin: , github: , portfolio: }
+
+education:
+  - {school: , degree: , score: , dates: }
+
+experience:
+  - company:               # exactly as it should appear on a resume
+    roles:
+      - {title: , dates: }
+
+facts:
+  - id: example_scale
+    claim: "What you did, with a number you can defend."
+    detail: "How it was measured."
+    source: "Where you checked it."
+    status: unconfirmed
+    public: no
+
+projects: []               # name, what it does, stack, year, link
+achievements: []           # prizes, papers, certificates, with links
+gaps: []                   # things you have NOT done, so drafts never claim them

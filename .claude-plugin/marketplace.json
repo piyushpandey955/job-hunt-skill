@@ -1,0 +1,15 @@
+{
+  "name": "job-hunt-skill",
+  "description": "A Claude Code skill for finding jobs, tailoring resumes and filling applications.",
+  "owner": {
+    "name": "piyushpandey955",
+    "url": "https://github.com/piyushpandey955"
+  },
+  "plugins": [
+    {
+      "name": "job-hunt",
+      "source": "./",
+      "description": "Job search, tailored resumes and application filling. You stay in control of every submit."
+    }
+  ]
+}

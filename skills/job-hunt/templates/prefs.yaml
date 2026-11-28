@@ -1,0 +1,28 @@
+# Preferences. Claude asks you for anything left blank. It does not guess.
+
+goal: ""                   # for example: a signed offer by a date
+roles: []
+location_order: []         # for example: remote, my country, abroad with visa sponsorship
+skip: []                   # for example: remote jobs that need a work authorization you do not have
+
+pay:
+  apply_floor:             # apply only if the job can pay above this
+  ask:
+  walk_away:
+  currency:
+
+availability:
+  start:                   # notice period or "immediately"
+
+form_answers:              # used on application forms without asking again
+  salary_expectation: {}   # for example, by company country
+  gender:                  # leave blank to be asked, or write "prefer not to say"
+  ethnicity:
+  veteran:
+  disability:
+  government_employee:
+
+writing:
+  voice: "Simple English. Short and personal. No em dashes. No stock AI phrases."
+  opening_line: ""         # an optional line you want at the top of founder messages
+  always_include: []       # projects that must be on every resume

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{Name}} - {{Target title}}</title>
+<style>
+  @page { size: A4; margin: 10mm 13mm 9mm 13mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 9.5pt; line-height: 1.29; color: #000; }
+  a { color: #0645ad; text-decoration: underline; }
+  h1 { font-size: 18pt; margin: 0; text-align: center; }
+  .contact { text-align: center; margin-top: 3px; }
+  .tagline { text-align: center; font-style: italic; margin-top: 3px; }
+  h2 { font-size: 10.6pt; text-transform: uppercase; margin: 10px 0 4px; padding-bottom: 2px; border-bottom: 1px solid #000; }
+  .row { display: flex; justify-content: space-between; gap: 14px; }
+  .row .r { white-space: nowrap; }
+  .gap { margin-top: 6px; }
+  ul { margin: 2px 0 0; padding-left: 16px; }
+  li { margin: 1px 0; }
+  .skills p { margin: 2px 0; }
+</style>
+</head>
+<body>
+
+<h1>{{Full Name}}</h1>
+<div class="contact">{{Phone}} | <a href="mailto:you@example.com">you@example.com</a> |
+  <a href="https://www.linkedin.com/in/your-handle">LinkedIn</a> |
+  <a href="https://github.com/your-handle">GitHub</a></div>
+<div class="tagline">{{One line: what you build and what you are good at}}</div>
+
+<h2>Education</h2>
+<div class="row"><span><b>{{School}}</b>, {{Degree}}</span><span class="r">{{Dates}}</span></div>
+
+<h2>Experience</h2>
+<div><b>{{Company}}</b>, {{Place}}</div>
+<div class="row"><span><b>{{Role}}</b></span><span class="r">{{Dates}}</span></div>
+<ul>
+  <li>{{What you built, for whom, and the measured result}}</li>
+</ul>
+
+<h2>Projects</h2>
+<div class="row"><span><b>{{Project}}</b> | {{Stack}} | <a href="https://github.com/your-handle">GitHub</a></span><span class="r">{{Year}}</span></div>
+<ul>
+  <li>{{What it does}}</li>
+</ul>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+  <p><b>Languages:</b> {{...}}</p>
+  <p><b>Tools:</b> {{...}}</p>
+</div>
+
+<h2>Achievements</h2>
+<ul>
+  <li>{{Prize, paper or certificate, with a link}}</li>
+</ul>
+
+</body>
+</html>
