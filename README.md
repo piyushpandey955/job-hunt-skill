@@ -17,15 +17,31 @@ A [Claude Code](https://claude.com/claude-code) skill that:
 - drafts cover letters, emails and LinkedIn notes
 - keeps a one-page dashboard of every application, every email, and when to follow up
 
-```mermaid
-flowchart LR
-  A[Find jobs] --> B[Check deal breakers]
-  B --> C[Tailor resume]
-  C --> D[Fill the form]
-  D --> E{You review}
-  E --> F[You press Submit]
-  F --> G[Follow up on day 5 and 12]
+## Quick start
+
+You need a Mac with [Claude Code](https://claude.com/claude-code), Google Chrome and Python 3.9 or newer.
+
+**1. Install the skill**
+
+```bash
+brew install poppler
+claude plugin marketplace add https://github.com/piyushpandey955/job-hunt-skill.git
+claude plugin install job-hunt@job-hunt-skill
 ```
+
+**2. Let Claude fill forms in Chrome**
+
+In Chrome, turn on **View > Developer > Allow JavaScript from Apple Events**.
+
+**3. Start in an empty folder**
+
+```bash
+mkdir ~/job-hunt && cd ~/job-hunt && claude
+```
+
+**4. Say what you want**
+
+> I want a Java job. My resume is at ~/Downloads/resume.pdf. I work in Bangalore or remote, I earn 12 LPA, I want 18 LPA, notice period 30 days.
 
 ## Your ledger
 
@@ -37,7 +53,7 @@ flowchart LR
 
 | Where | How to add it | What works |
 |---|---|---|
-| Claude Code | the plugin commands below | everything |
+| Claude Code | the commands above | everything |
 | ChatGPT desktop app, Codex CLI and IDE extension | copy `skills/job-hunt` to `~/.agents/skills/` | built for a Mac terminal, not tested there yet |
 | Claude on the web, desktop or phone | upload [job-hunt-skill.zip](https://github.com/piyushpandey955/job-hunt-skill/raw/main/dist/job-hunt-skill.zip) in the skills settings | resume, answers, emails. No form filling. Upload not tested yet |
 | ChatGPT on the web | upload the same zip, if your plan allows skills | resume, answers, emails. No form filling. Upload not tested yet |
@@ -50,60 +66,9 @@ Form filling needs an agent that runs on your Mac, because it works in your own 
 - It does not type passwords or create accounts.
 - It is told not to claim anything that is not in your facts file.
 
-## Quick start
+## First run
 
-```bash
-claude plugin marketplace add https://github.com/piyushpandey955/job-hunt-skill.git
-claude plugin install job-hunt@job-hunt-skill
-mkdir ~/job-hunt && cd ~/job-hunt && claude
-```
-
-Then say something like:
-
-> I want a Java job. My resume is at ~/Downloads/resume.pdf. I work in Bangalore or remote, I earn 12 LPA, I want 18 LPA, notice period 30 days.
-
-Claude builds your workspace, rewrites your resume onto one page, asks you to confirm the facts, searches company job boards, and then works through the jobs you pick: tailored resume, filled form, email draft. You review and send.
-
-AI agents installing or running this: read [AGENTS.md](AGENTS.md).
-
-## 1. Requirements
-
-| Need | Check or install |
-|---|---|
-| macOS | the browser script uses AppleScript |
-| Claude Code | `claude --version` |
-| Google Chrome | then turn on **View > Developer > Allow JavaScript from Apple Events** |
-| Python 3.9 or newer | `python3 --version` |
-| poppler (resume checks) | `brew install poppler` |
-
-Optional, for email drafts: a Gmail connector in Claude, or the `gog` command line tool.
-
-## 2. Install
-
-In a terminal:
-
-```bash
-claude plugin marketplace add https://github.com/piyushpandey955/job-hunt-skill.git
-claude plugin install job-hunt@job-hunt-skill
-```
-
-Inside Claude Code you can run the same two steps as `/plugin marketplace add ...` and `/plugin install ...`.
-
-Restart Claude Code. `claude plugin list` should show `job-hunt@job-hunt-skill` as enabled.
-
-Without the plugin system:
-
-```bash
-git clone https://github.com/piyushpandey955/job-hunt-skill.git
-mkdir -p ~/.claude/skills
-cp -r job-hunt-skill/skills/job-hunt ~/.claude/skills/
-```
-
-Use one of the two ways, not both.
-
-## 3. First run
-
-Make an empty folder, open Claude Code in it and give it:
+Tell Claude:
 
 | You give | Example |
 |---|---|
@@ -124,7 +89,7 @@ The first time Claude controls Chrome, macOS asks for permission. Allow it.
 
 Email drafts go to Gmail if you have a Gmail connector or `gog`. Without either, they are saved as `.eml` files with the resume attached.
 
-## 4. Daily use
+## Daily use
 
 Open Claude Code in your workspace folder and ask in plain words:
 
@@ -156,6 +121,16 @@ dashboard.html              the same log as a page you can read
 ```
 
 Your resume, facts, drafts and log stay in this folder on your computer. The skill does not upload them anywhere. They go only into the forms and email drafts you ask for, and what Claude reads is processed under your own Claude account. The workspace has a `.gitignore` that ignores everything. Do not publish this folder.
+
+## Install without the plugin system
+
+```bash
+git clone https://github.com/piyushpandey955/job-hunt-skill.git
+mkdir -p ~/.claude/skills
+cp -r job-hunt-skill/skills/job-hunt ~/.claude/skills/
+```
+
+Use this or the plugin, not both. AI agents installing or running this: read [AGENTS.md](AGENTS.md).
 
 ## Troubleshooting
 
