@@ -39,7 +39,7 @@ flowchart LR
 |---|---|---|
 | Claude Code | the plugin commands below | everything |
 | ChatGPT desktop app, Codex CLI and IDE extension | copy `skills/job-hunt` to `~/.agents/skills/` | built for a Mac terminal, not tested there yet |
-| Claude on the web, desktop or phone | upload the skill zip from [Releases](https://github.com/piyushpandey955/job-hunt-skill/releases) in the skills settings | resume, answers, emails. No form filling. Upload not tested yet |
+| Claude on the web, desktop or phone | upload [job-hunt-skill.zip](https://github.com/piyushpandey955/job-hunt-skill/raw/main/dist/job-hunt-skill.zip) in the skills settings | resume, answers, emails. No form filling. Upload not tested yet |
 | ChatGPT on the web | upload the same zip, if your plan allows skills | resume, answers, emails. No form filling. Upload not tested yet |
 
 Form filling needs an agent that runs on your Mac, because it works in your own signed-in Chrome.
@@ -222,7 +222,7 @@ Many job sites limit automated access in their terms. This skill fills forms one
 
 ## For maintainers
 
-Installed copies update only when `version` in `.claude-plugin/plugin.json` goes up. Raise it with every change you want users to get. Never commit a workspace or any personal data. Check changes with `claude plugin validate .`
+Installed copies update only when `version` in `.claude-plugin/plugin.json` goes up. Raise it with every change you want users to get. Never commit a workspace or any personal data. Check changes with `claude plugin validate .` After changing the skill, rebuild the zip: `rm dist/job-hunt-skill.zip && (cd skills && zip -qr ../dist/job-hunt-skill.zip job-hunt -x '*__pycache__*')`.
 
 ## License
 
