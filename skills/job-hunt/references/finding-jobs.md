@@ -9,7 +9,7 @@
 - `platsbanken`: search words for Sweden's public job bank.
 - `titles`, `exclude_titles`, `locations`: whole word filters.
 
-Ask the user which companies and countries matter to them. An empty source list finds nothing.
+A new workspace starts with a list of public company boards (`templates/boards.json`). Add the companies the user cares about. A remote job matches only if it names no region, is open worldwide or in APAC, or names one of the user's places. So a user who can work in the US or Europe should list it. `exclude_locations` drops places they cannot work in. The starter list leans to product companies, so for other markets add local boards and use web search too.
 
 ## Signed-in sites
 

@@ -79,35 +79,57 @@ def has_word(words, text):
     return any(re.search(r"(?<!\w)" + re.escape(w.lower()) + r"(?!\w)", text.lower()) for w in words)
 
 
+OPEN_REMOTE = {"remote", "fully", "global", "globally", "anywhere", "worldwide", "apac", "asia"}
+
+
+def in_place(location, places):
+    """True if the job is in one of the user's places, or is remote with no other region named."""
+    if not places or has_word([p for p in places if p != "remote"], location):
+        return True
+    words = re.findall(r"[a-z]+", location.lower())
+    return "remote" in places and "remote" in words and set(words) <= OPEN_REMOTE
+
+
 def wanted(j, rules):
     if rules.get("titles") and not has_word(rules["titles"], j["title"]):
         return False
     if has_word(rules.get("exclude_titles", []), j["title"]):
         return False
+    if has_word(rules.get("exclude_locations", []), j["location"]):
+        return False
     # Platsbanken only lists Swedish places, so the location list is not applied to it.
-    if j["source"] != "platsbanken" and rules.get("locations"):
-        return has_word(rules["locations"], j["location"])
-    return True
+    return j["source"] == "platsbanken" or in_place(j["location"], [p.lower() for p in rules.get("locations", [])])
 
 
 def main():
+    from concurrent.futures import ThreadPoolExecutor  # noqa: PLC0415
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="data/jobs.json")
     a = ap.parse_args()
     rules = config().get("search", {})
     found = {}
-    for name, fn in SOURCES.items():
-        for item in rules.get("sources", {}).get(name, []):
-            try:
-                rows = fn(item)
-            except Exception as e:  # noqa: BLE001 - one bad board must not stop the rest
-                print(f"skip {name}:{item}: {e}", file=sys.stderr)
+    wanted_boards = [(name, item) for name in SOURCES for item in rules.get("sources", {}).get(name, [])]
+
+    def read(board):
+        name, item = board
+        try:
+            return board, SOURCES[name](item), None
+        except Exception as e:  # noqa: BLE001 - one bad board must not stop the rest
+            return board, [], e
+
+    with ThreadPoolExecutor(8) as pool:
+        for (name, item), rows, error in pool.map(read, wanted_boards):
+            if error:
+                print(f"skip {name}:{item}: {error}", file=sys.stderr)
                 continue
             keep = [j for j in rows if wanted(j, rules)]
             print(f"{name}:{item}: {len(rows)} seen, {len(keep)} match", file=sys.stderr)
             found.update({j["url"]: j for j in keep})
     out = workspace() / a.out
     out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(list(found.values()), indent=1, ensure_ascii=False))
+    places = [p.lower() for p in rules.get("locations", []) if p.lower() != "remote"]
+    found = dict(sorted(found.items(), key=lambda kv: not has_word(places, kv[1]["location"])))
     out.write_text(json.dumps(list(found.values()), indent=1, ensure_ascii=False))
     for j in found.values():
         print(f"- {j['company']} | {j['title']} | {j['location']} | {j['url']}")

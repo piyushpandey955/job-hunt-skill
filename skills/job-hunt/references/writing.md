@@ -30,6 +30,8 @@ Email:
 python3 <skill-dir>/scripts/mail_draft.py --to name@company.com --subject "..." --body-file data/drafts/acme.txt --attach resume.pdf
 ```
 
+If a Gmail connector is available, use its create-draft tool. If neither it nor `gog` is set up, `mail_draft.py` writes a `.eml` file with the attachment to `data/drafts/` for the user to open.
+
 Check the recipient address comes from a real source. Do not guess addresses.
 
 ## Follow-ups

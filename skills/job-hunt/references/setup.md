@@ -20,7 +20,11 @@ Either:
 - a Gmail connector or MCP server that can create drafts, or
 - the `gog` command line tool, with `email.account` set in `config.json`, used through `scripts/mail_draft.py`.
 
-Use the draft tool only. With neither, give the user the subject and body to paste.
+Use the draft tool only. With neither, `mail_draft.py` saves a `.eml` draft file in `data/drafts/`.
+
+## Check
+
+Run `scripts/doctor.py` from the workspace. It lists what is missing and how to fix it.
 
 ## Files in the workspace
 

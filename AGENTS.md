@@ -5,15 +5,14 @@ You are installing, running or changing the `job-hunt` skill.
 ## Install
 
 1. Check: `uname` is Darwin, `python3 --version` is 3.9 or newer, `pdfinfo -v` works, Google Chrome is installed.
-2. This repository is private. The user needs collaborator access. If cloning fails, ask the user to run `gh auth login` and `gh auth setup-git`. Do not change their Git credentials yourself.
-3. Ask before installing software or changing Claude settings. Then run:
+2. Ask before installing software or changing Claude settings. Then run:
 
 ```bash
 claude plugin marketplace add https://github.com/piyushpandey955/job-hunt-skill.git
 claude plugin install job-hunt@job-hunt-skill
 ```
 
-4. The user must turn on Chrome's "Allow JavaScript from Apple Events" and restart Claude Code.
+3. The user must turn on Chrome's "Allow JavaScript from Apple Events" and restart Claude Code.
 
 ## Run
 

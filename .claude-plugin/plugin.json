@@ -1,7 +1,10 @@
 {
   "name": "job-hunt",
   "description": "Find jobs, tailor a one-page resume per job, fill application forms for you to submit, draft outreach, and track follow-ups.",
-  "version": "1.0.0",
-  "author": {"name": "piyushpandey955", "url": "https://github.com/piyushpandey955"},
+  "version": "1.1.0",
+  "author": {
+    "name": "piyushpandey955",
+    "url": "https://github.com/piyushpandey955"
+  },
   "license": "MIT"
 }

@@ -6,8 +6,9 @@ location_order: []         # for example: remote, my country, abroad with visa s
 skip: []                   # for example: remote jobs that need a work authorization you do not have
 
 pay:
-  apply_floor:             # apply only if the job can pay above this
+  current:
   ask:
+  apply_floor:             # apply only if the job can pay above this
   walk_away:
   currency:
 

@@ -6,24 +6,54 @@
     "github": "https://github.com/your-handle"
   },
   "chrome_profile": "Default",
-  "email": {"account": "you@example.com", "sign_off": "Your First Name", "gog_home": ""},
+  "email": {
+    "account": "you@example.com",
+    "sign_off": "Your First Name",
+    "gog_home": ""
+  },
   "resume": {
     "max_pages": 1,
     "banned_phrases": [],
     "required_phrases": []
   },
   "search": {
-    "titles": ["software engineer", "ai engineer", "machine learning", "backend", "full stack", "forward deployed"],
-    "exclude_titles": ["senior", "staff", "principal", "lead", "manager", "director"],
-    "locations": ["remote", "your country", "your city"],
+    "titles": [
+      "software engineer",
+      "ai engineer",
+      "machine learning",
+      "backend",
+      "full stack",
+      "forward deployed"
+    ],
+    "exclude_titles": [
+      "senior",
+      "staff",
+      "principal",
+      "lead",
+      "manager",
+      "director",
+      "sr",
+      "architect",
+      "intern"
+    ],
+    "locations": [
+      "remote",
+      "your country",
+      "your city"
+    ],
     "sources": {
       "greenhouse": [],
       "lever": [],
       "ashby": [],
       "workable": [],
-      "yc": ["role/software-engineer/remote"],
+      "yc": [
+        "role/software-engineer/remote"
+      ],
       "platsbanken": []
     }
   },
-  "naukri": {"searches": [], "filters": ""}
+  "naukri": {
+    "searches": [],
+    "filters": ""
+  }
 }

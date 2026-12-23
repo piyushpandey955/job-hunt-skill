@@ -1,0 +1,76 @@
+{
+ "java": [
+  "java",
+  "backend",
+  "back end",
+  "back-end",
+  "software engineer",
+  "software developer",
+  "sde"
+ ],
+ "python": [
+  "python",
+  "backend",
+  "back end",
+  "back-end",
+  "software engineer",
+  "software developer",
+  "sde"
+ ],
+ "backend": [
+  "backend",
+  "back end",
+  "back-end",
+  "software engineer",
+  "software developer",
+  "sde"
+ ],
+ "frontend": [
+  "frontend",
+  "front end",
+  "front-end",
+  "react",
+  "ui engineer",
+  "software engineer",
+  "software developer",
+  "sde"
+ ],
+ "fullstack": [
+  "full stack",
+  "full-stack",
+  "fullstack",
+  "software engineer",
+  "software developer",
+  "sde"
+ ],
+ "ai": [
+  "ai engineer",
+  "applied ai",
+  "machine learning",
+  "ml engineer",
+  "llm",
+  "forward deployed",
+  "ai"
+ ],
+ "data": [
+  "data engineer",
+  "data scientist",
+  "data analyst",
+  "analytics engineer"
+ ],
+ "devops": [
+  "devops",
+  "sre",
+  "site reliability",
+  "platform engineer",
+  "infrastructure engineer",
+  "cloud engineer"
+ ],
+ "mobile": [
+  "mobile",
+  "android",
+  "ios",
+  "flutter",
+  "react native"
+ ]
+}

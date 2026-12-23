@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application ledger</title>
+<style>
+  :root { color-scheme: light dark; --page:#eef4f0; --sheet:#fbfdfb; --band:#f1f7f3; --ink:#13241b; --soft:#506257; --rule:#cbdad0; --green:#0a6a43; --red:#b0271b; --amber:#8a5a00; }
+  @media (prefers-color-scheme: dark) { :root { --page:#0e1612; --sheet:#141e19; --band:#18241e; --ink:#e4eee8; --soft:#9db0a5; --rule:#2b3b32; --green:#62cf9b; --red:#ff9488; --amber:#e8b85c; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.45 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 1240px; margin: 0 auto; padding: 40px 24px 64px; }
+  header { display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; margin-bottom: 28px; }
+  h1 { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; }
+  h1 b { display: block; font-size: 88px; line-height: .95; letter-spacing: -3px; color: var(--green); font-weight: 700; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 18px; margin: 0; flex: 1 1 380px; }
+  dt { color: var(--soft); } dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+  form { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  input, select { font: inherit; color: inherit; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; min-width: 0; }
+  input { flex: 1 1 220px; }
+  :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  table { width: 100%; border-collapse: collapse; background: var(--sheet); border-top: 3px double var(--green); border-bottom: 3px double var(--green); }
+  th { text-align: left; font-weight: 600; color: var(--soft); padding: 10px 14px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  td { padding: 12px 14px; vertical-align: top; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+  tbody tr:nth-child(even) { background: var(--band); }
+  td:first-child { font-weight: 600; width: 27%; }
+  td:last-child { width: 28%; }
+  .date, .years { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  small { display: block; color: var(--soft); font-size: 13px; font-weight: 400; }
+  a { color: var(--green); }
+  .good { color: var(--green); } .bad { color: var(--red); } .wait { color: var(--amber); }
+  .state { font-weight: 600; white-space: nowrap; }
+  #empty { padding: 32px 14px; background: var(--sheet); }
+  footer { color: var(--soft); font-size: 13px; margin-top: 18px; }
+  @media (max-width: 760px) {
+    h1 b { font-size: 68px; }
+    thead { display: none; }
+    table, tbody, tr, td { display: block; width: auto !important; }
+    tr { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+    td { border: 0; padding: 3px 14px; white-space: normal !important; }
+    td:not(:first-child)::before { content: attr(data-l) ": "; color: var(--soft); }
+    td small { display: inline; margin-left: 6px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1><b id="total"></b><span id="unit"></span></h1>
+    <dl id="facts"></dl>
+  </header>
+  <form onsubmit="return false">
+    <input id="q" type="search" placeholder="Search role or company" aria-label="Search role or company">
+    <select id="state" aria-label="Status"><option value="">Every status</option></select>
+    <select id="mail" aria-label="Email"><option value="">Email: all</option><option value="sent">Email sent</option><option value="drafted">Email drafted</option><option value="none">No email</option></select>
+    <select id="sort" aria-label="Order"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="company">Company A to Z</option></select>
+  </form>
+  <table>
+    <thead><tr><th>Role</th><th>Experience asked</th><th>Company</th><th>Status</th><th>Applied</th><th>Email</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div id="empty" hidden></div>
+  <footer>Updated __DATE__. This file stays on your computer.</footer>
+</main>
+<script>
+const DATA = __DATA__;
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+const applied = DATA.filter(r => r.applied).sort((a, b) => a.applied.localeCompare(b.applied));
+const day = d => d ? new Date(d + "T12:00").toLocaleDateString(undefined, {day: "numeric", month: "short", year: "numeric"}) : "";
+const mail = r => (r.email && r.email.status) || "none";
+const MARK = {submitted: ["✓", "good"], sent: ["✓", "good"], replied: ["↩", "good"], interview: ["★", "good"], offer: ["★", "good"], rejected: ["✕", "bad"], skipped: ["–", ""], filled: ["…", "wait"]};
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+$("total").textContent = applied.length;
+$("unit").textContent = applied.length === 1 ? "application submitted" : "applications submitted";
+const one = r => r ? `${r.title}, ${r.company} (${day(r.applied)})` : "None yet";
+const count = f => DATA.filter(f).length;
+const some = (status, one, many) => { const n = count(r => r.status === status); return `${n} ${n === 1 ? one : many}`; };
+for (const [k, v] of [["Most recent", one(applied.at(-1))], ["Oldest", one(applied[0])],
+  ["Emails", `${count(r => mail(r) === "sent")} sent, ${count(r => mail(r) === "drafted")} drafted`],
+  ["Heard back", [some("replied", "reply", "replies"), some("interview", "interview", "interviews"), some("offer", "offer", "offers"), some("rejected", "rejection", "rejections")].join(", ")],
+  ["Not submitted yet", String(count(r => r.status === "filled"))]]) $("facts").append(el("dt", k), el("dd", v));
+for (const s of [...new Set(DATA.map(r => r.status))]) { const o = el("option", cap(s)); o.value = s; $("state").append(o); }
+function draw() {
+  const q = $("q").value.trim().toLowerCase(), key = r => r.applied || r.updated || "";
+  const rows = DATA.filter(r => (r.title + " " + r.company).toLowerCase().includes(q) && (!$("state").value || r.status === $("state").value) && (!$("mail").value || mail(r) === $("mail").value));
+  const by = $("sort").value;
+  rows.sort((a, b) => by === "company" ? a.company.localeCompare(b.company) : by === "old" ? key(a).localeCompare(key(b)) : key(b).localeCompare(key(a)));
+  $("rows").replaceChildren(...rows.map(r => {
+    const tr = document.createElement("tr");
+    const cell = (label, cls) => { const td = el("td", "", cls); td.dataset.l = label; tr.append(td); return td; };
+    cell("Role").append(r.title || "Role not recorded");
+    cell("Experience asked", "years").append(r.experience || el("small", "Not recorded"));
+    const c = cell("Company");
+    if (/^https?:\/\//i.test(r.url || "")) { const a = el("a", r.company); a.href = r.url; a.target = "_blank"; a.rel = "noopener noreferrer"; c.append(a); } else c.append(r.company);
+    const [icon, cls] = MARK[r.status] || ["", ""];
+    cell("Status").append(el("span", `${icon} ${cap(r.status)}`, "state " + cls));
+    cell("Applied", "date").append(day(r.applied) || el("small", "Not yet"));
+    const m = r.email || {}, e = cell("Email");
+    e.append(el("span", {sent: "✓ Sent", drafted: "… Drafted, not sent", none: "✕ Not sent"}[mail(r)], "state " + {sent: "good", drafted: "wait", none: "bad"}[mail(r)]));
+    const detail = [m.to, day(m.date), m.note || (mail(r) === "none" ? "No reason recorded" : "")].filter(Boolean).join(", ");
+    if (detail) e.append(el("small", detail));
+    return tr;
+  }));
+  $("empty").hidden = rows.length > 0;
+  $("empty").textContent = DATA.length ? "No application matches these filters." : "No applications yet. Ask Claude to log one after you press Submit.";
+}
+for (const id of ["q", "state", "mail", "sort"]) $(id).addEventListener("input", draw);
+draw();
+</script>
+</body>
+</html>

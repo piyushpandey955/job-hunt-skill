@@ -1,0 +1,64 @@
+{
+ "greenhouse": [
+  "gitlab",
+  "databricks",
+  "stripe",
+  "mongodb",
+  "elastic",
+  "cloudflare",
+  "datadog",
+  "twilio",
+  "okta",
+  "rubrik",
+  "coinbase",
+  "airbnb",
+  "figma",
+  "discord",
+  "reddit",
+  "dropbox",
+  "instacart",
+  "brex",
+  "druva",
+  "groww",
+  "razorpaysoftwareprivatelimited",
+  "sumologic",
+  "newrelic",
+  "pagerduty",
+  "grafanalabs",
+  "cockroachlabs",
+  "canonical",
+  "anthropic",
+  "scaleai"
+ ],
+ "ashby": [
+  "ramp",
+  "openai",
+  "notion",
+  "linear",
+  "supabase",
+  "posthog",
+  "airwallex",
+  "sentry",
+  "langchain",
+  "cohere",
+  "replit",
+  "zapier",
+  "docker",
+  "redis"
+ ],
+ "lever": [
+  "cred",
+  "meesho",
+  "palantir",
+  "paytm",
+  "zeta",
+  "mindtickle"
+ ],
+ "workable": [
+  "huggingface"
+ ],
+ "yc": [
+  "role/software-engineer/remote"
+ ],
+ "platsbanken": []
+}
