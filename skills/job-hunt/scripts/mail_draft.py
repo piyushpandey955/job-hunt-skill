@@ -90,6 +90,9 @@ def main():
         except FileNotFoundError:
             sys.exit("gog is not installed. Use a Gmail connector's create-draft tool instead.")
     print(r.stdout + r.stderr)
+    if r.returncode:
+        print("gog could not create the draft, so it is saved as a file instead.")
+        sys.exit(write_eml(a, text, body))
     sys.exit(r.returncode)
 
 

@@ -69,10 +69,12 @@ const el = (tag, text, cls) => { const e = document.createElement(tag); if (text
 const applied = DATA.filter(r => r.applied).sort((a, b) => a.applied.localeCompare(b.applied));
 const day = d => d ? new Date(d + "T12:00").toLocaleDateString(undefined, {day: "numeric", month: "short", year: "numeric"}) : "";
 const mail = r => (r.email && r.email.status) || "none";
-const MARK = {submitted: ["✓", "good"], sent: ["✓", "good"], replied: ["↩", "good"], interview: ["★", "good"], offer: ["★", "good"], rejected: ["✕", "bad"], skipped: ["–", ""], filled: ["…", "wait"]};
+const MARK = {submitted: ["✓", "good"], sent: ["✓", "good"], replied: ["↩", "good"], interview: ["★", "good"], offer: ["★", "good"], rejected: ["✕", "bad"], skipped: ["•", ""], filled: ["…", "wait"]};
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-$("total").textContent = applied.length;
-$("unit").textContent = applied.length === 1 ? "application submitted" : "applications submitted";
+const DONE = ["submitted", "replied", "interview", "offer", "rejected"];
+const total = DATA.filter(r => DONE.includes(r.status)).length;
+$("total").textContent = total;
+$("unit").textContent = total === 1 ? "application submitted" : "applications submitted";
 const one = r => r ? `${r.title}, ${r.company} (${day(r.applied)})` : "None yet";
 const count = f => DATA.filter(f).length;
 const some = (status, one, many) => { const n = count(r => r.status === status); return `${n} ${n === 1 ? one : many}`; };
@@ -95,7 +97,7 @@ function draw() {
     if (/^https?:\/\//i.test(r.url || "")) { const a = el("a", r.company); a.href = r.url; a.target = "_blank"; a.rel = "noopener noreferrer"; c.append(a); } else c.append(r.company);
     const [icon, cls] = MARK[r.status] || ["", ""];
     cell("Status").append(el("span", `${icon} ${cap(r.status)}`, "state " + cls));
-    cell("Applied", "date").append(day(r.applied) || el("small", "Not yet"));
+    cell("Applied", "date").append(day(r.applied) || el("small", DONE.includes(r.status) ? "Date not recorded" : "Not yet"));
     const m = r.email || {}, e = cell("Email");
     e.append(el("span", {sent: "✓ Sent", drafted: "… Drafted, not sent", none: "✕ Not sent"}[mail(r)], "state " + {sent: "good", drafted: "wait", none: "bad"}[mail(r)]));
     const detail = [m.to, day(m.date), m.note || (mail(r) === "none" ? "No reason recorded" : "")].filter(Boolean).join(", ");

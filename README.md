@@ -39,8 +39,8 @@ flowchart LR
 |---|---|---|
 | Claude Code | the plugin commands below | everything |
 | ChatGPT desktop app, Codex CLI and IDE extension | copy `skills/job-hunt` to `~/.agents/skills/` | built for a Mac terminal, not tested there yet |
-| Claude on the web, desktop or phone | upload the skill zip from [Releases](https://github.com/piyushpandey955/job-hunt-skill/releases) in the skills settings | resume, answers, emails. No form filling |
-| ChatGPT on the web | upload the same zip, if your plan allows skills | resume, answers, emails. No form filling |
+| Claude on the web, desktop or phone | upload the skill zip from [Releases](https://github.com/piyushpandey955/job-hunt-skill/releases) in the skills settings | resume, answers, emails. No form filling. Upload not tested yet |
+| ChatGPT on the web | upload the same zip, if your plan allows skills | resume, answers, emails. No form filling. Upload not tested yet |
 
 Form filling needs an agent that runs on your Mac, because it works in your own signed-in Chrome.
 

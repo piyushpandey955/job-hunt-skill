@@ -67,6 +67,12 @@ def apply_answers(root, a):
         search["exclude_titles"] = [t for t in search["exclude_titles"] if t != "intern"]
     (root / "config.json").write_text(json.dumps(cfg, indent=2) + "\n")
 
+    facts = (root / "facts.yaml").read_text()
+    for key in ("name", "phone", "email"):
+        if getattr(a, key):
+            facts = facts.replace(f"  {key}:\n", f"  {key}: {json.dumps(getattr(a, key))}\n", 1)
+    (root / "facts.yaml").write_text(facts)
+
     prefs = (root / "prefs.yaml").read_text()
     for old, value in (("roles: []", a.role), ("location_order: []", a.location),
                        ("  current:\n", a.current_pay), ("  ask:\n", a.expected_pay),
